@@ -29,10 +29,16 @@ const nextConfig = {
   async headers() {
     return [
       {
-        // Cache Next.js static chunks for 1 year (they're content-hashed)
+        // Only production chunks are content-hashed. Development URLs stay
+        // the same across rebuilds, so caching them can keep stale code/env.
         source: "/_next/static/:path*",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          {
+            key: "Cache-Control",
+            value: process.env.NODE_ENV === "production"
+              ? "public, max-age=31536000, immutable"
+              : "no-store, must-revalidate",
+          },
         ],
       },
       {
