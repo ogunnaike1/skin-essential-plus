@@ -14,7 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { EidHeroCard } from "@/components/shared/EidBanner";
+import { ChristmasHeroCard } from "@/components/shared/ChristmasBanner";
 import { HERO_SLIDES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -322,8 +322,8 @@ export function HeroCarousel(): React.ReactElement {
           </div>
         </div>
 
-        {/* EID PROMO CARD — right side overlay */}
-        <EidHeroCard />
+        {/* CHRISTMAS PROMO CARD — right side overlay */}
+        <ChristmasHeroCard />
 
         {/* BOTTOM BAR — progress indicators + nav controls */}
         <div className="absolute bottom-0 inset-x-0 z-20 px-6 sm:px-12 md:pl-28 lg:pl-36 xl:pl-44 lg:pr-16 pb-8">

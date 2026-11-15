@@ -14,7 +14,7 @@ import { CategoryNav } from "@/components/services/CategoryNav";
 import { EmployeeModal } from "@/components/services/EmployeeModal";
 import { ServiceCard } from "./ServicesCard";
 import BookAppointmentModal from "@/components/shared/BookAppointmentModal";
-import { EidPromoStrip } from "@/components/shared/EidBanner";
+import { ChristmasOffers, ChristmasPromoStrip } from "@/components/shared/ChristmasBanner";
 import { SERVICE_CATEGORIES } from "@/lib/services-data";
 import { cn } from "@/lib/utils";
 import type { ServiceItem } from "@/types";
@@ -247,8 +247,8 @@ export function ServicesGrid(): React.ReactElement {
               {loading ? 'Loading our curated treatments...' : `${totalResults} premium treatments await you`}
             </p>
 
-            {/* Eid promo strip */}
-            <EidPromoStrip />
+            {/* Christmas promo strip */}
+            <ChristmasPromoStrip />
           </motion.div>
         </div>
 
@@ -256,6 +256,9 @@ export function ServicesGrid(): React.ReactElement {
         <div className="absolute top-8 left-8 w-16 h-16 border-l-2 border-t-2 border-ivory/30 rounded-tl-2xl" />
         <div className="absolute bottom-8 right-8 w-16 h-16 border-r-2 border-b-2 border-ivory/30 rounded-br-2xl" />
       </section>
+
+      {/* CHRISTMAS OFFERS */}
+      <ChristmasOffers />
 
       {/* SERVICES GRID SECTION */}
       <section

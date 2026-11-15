@@ -17,7 +17,7 @@ import { ShopCTA } from "@/components/sections/ShopCTA";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { FounderLetter } from "@/components/about/FounderLetter";
-import { EidBanner } from "@/components/shared/EidBanner";
+import { ChristmasOffers } from "@/components/shared/ChristmasBanner";
 
 export const metadata = pageMetadata({
   // Absolute, so the site name is not appended twice on the homepage.
@@ -36,6 +36,7 @@ export default function HomePage(): React.ReactElement {
 
       <main>
         <HeroCarousel />
+        <ChristmasOffers id="christmas-offers" />
         <Services />
         <ShopCTA />
         <WhyChooseUs />
