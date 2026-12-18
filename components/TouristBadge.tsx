@@ -27,12 +27,19 @@ export function TouristBadge({
       target="_blank"
       rel="noopener"
       className={className}
+      style={{ maxWidth: "100%" }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt="Tourist Friendly – special offers for Tourist Card holders"
-        style={{ border: 0, height: 56, width: "auto", maxWidth: "none" }}
+        style={{
+          border: 0,
+          height: 56,
+          width: "auto",
+          maxWidth: "100%",
+          objectFit: "contain",
+        }}
       />
     </a>
   );
