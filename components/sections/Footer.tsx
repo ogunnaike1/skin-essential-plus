@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 
 import { Logo } from "@/components/ui/Logo";
+import { TouristBadge } from "@/components/TouristBadge";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 
 const SERVICES_LINKS = [
@@ -126,6 +127,10 @@ export function Footer(): React.ReactElement {
                 <li className="pt-2 text-ivory/85 text-xs">{SITE.hours}</li>
               </ul>
             </div>
+          </div>
+
+          <div className="pt-8 flex justify-center">
+            <TouristBadge className="inline-flex rounded-xl bg-ivory p-2 transition-transform duration-500 hover:scale-105" />
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
