@@ -1,4 +1,5 @@
 import { supabase } from './client';
+import { getHolidayClosure } from '@/lib/holiday-closures';
 
 export interface Appointment {
   id: string;
@@ -36,6 +37,9 @@ export interface CreateAppointmentData {
 
 // Create appointment
 export async function createAppointment(data: CreateAppointmentData) {
+  const holidayReason = getHolidayClosure(data.appointment_date);
+  if (holidayReason) throw new Error(holidayReason);
+
   const { data: appointment, error } = await supabase
     .from('appointments')
     .insert([{

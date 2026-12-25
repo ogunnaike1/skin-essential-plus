@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin-client";
+import { getHolidayClosure } from "@/lib/holiday-closures";
 
 // ── Defaults used when DB tables don't exist yet ─────────────────
 const DEFAULT_OPEN_DAYS = new Set([1, 2, 3, 4, 5, 6]); // Mon–Sat
@@ -40,6 +41,14 @@ export async function GET(req: NextRequest) {
   const date = req.nextUrl.searchParams.get("date");
   if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     return NextResponse.json({ error: "date required (YYYY-MM-DD)" }, { status: 400 });
+  }
+
+  const holidayReason = getHolidayClosure(date);
+  if (holidayReason) {
+    return NextResponse.json(
+      { isOpen: false, reason: holidayReason, slots: [] },
+      { headers: { "Cache-Control": "public, max-age=3600" } }
+    );
   }
 
   try {

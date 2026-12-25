@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { z } from "zod";
 import { type Service } from "@/lib/supabase/services-api-public";
 import { createAppointment, type CreateAppointmentData } from "@/lib/supabase/appointments-api";
+import { getHolidayClosure } from "@/lib/holiday-closures";
 import { SuccessNotification, useSuccessNotification } from "@/components/shared/SuccessNotification";
 
 interface TimeSlot {
@@ -42,7 +43,8 @@ const detailsSchema = z.object({
   appointment_date: z
     .string()
     .min(1, "Select a date")
-    .refine((d) => d >= today, "Date must be today or in the future"),
+    .refine((d) => d >= today, "Date must be today or in the future")
+    .refine((d) => !getHolidayClosure(d), "We are closed on this date"),
   start_time: z
     .string()
     .min(1, "Select a time"),
